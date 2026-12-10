@@ -1,0 +1,19 @@
+# Виртуальное окружение
+venv/
+.venv/
+
+# Кэш Python
+__pycache__/
+*.pyc
+
+# База данных (создаётся автоматически при запуске)
+*.db
+
+# Сборка exe (PyInstaller)
+build/
+dist/
+*.spec
+
+# Настройки IDE
+.idea/
+.vscode/
