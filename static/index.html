@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный трекер задач</title>
+  <link rel="manifest" href="/static/manifest.json">
+  <meta name="theme-color" content="#3b5bdb">
+  <link rel="icon" type="image/png" href="/static/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <script type="module" src="/static/js/app.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header_inner">
+      <h1 class="header_title">Мои задачи</h1>
+      <button type="button" class="btn btn--primary" id="add-btn" aria-label="Добавить новую задачу">
+        + Задача
+      </button>
+    </div>
+  </header>
+  
+  <div class="offline-banner" id="offline-banner" role="status" hidden>
+    Нет сети: показаны сохранённые данные, изменения недоступны
+  </div>
+
+  <main class="container">
+    <section class="progress" aria-labelledby="progress-title">
+      <h2 class="visually-hidden" id="progress-title">Прогресс</h2>
+      <p class="progress_text" id="progress-text">Выполнено 0 из 0</p>
+      <div class="progress_bar" role="progressbar" id="progress-bar"
+           aria-label="Доля выполненных задач" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress_fill" id="progress-fill"></div>
+      </div>
+    </section>
+
+    <section class="filters" aria-label="Фильтры и сортировка">
+      <label class="field">
+        <span class="field_label">Статус</span>
+        <select id="filter-status" name="status">
+          <option value="">Все</option>
+          <option value="pending">Ожидает</option>
+          <option value="in_progress">В работе</option>
+          <option value="done">Выполнено</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field_label">Приоритет</span>
+        <select id="filter-priority" name="priority">
+          <option value="">Все</option>
+          <option value="high">Высокий</option>
+          <option value="medium">Средний</option>
+          <option value="low">Низкий</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field_label">Сортировка</span>
+        <select id="sort-order" name="order">
+          <option value="desc">Сначала новые</option>
+          <option value="asc">Сначала старые</option>
+        </select>
+      </label>
+    </section>
+
+    <section aria-labelledby="list-title">
+      <h2 class="visually-hidden" id="list-title">Список задач</h2>
+      <p class="state" id="list-state" aria-live="polite"></p>
+      <ul class="tasks" id="task-list"></ul>
+    </section>
+  </main>
+
+  
+  <dialog class="modal" id="task-modal" aria-labelledby="modal-title">
+    <form class="modal_form" id="task-form" novalidate>
+      <h2 class="modal_title" id="modal-title">Новая задача</h2>
+
+      <label class="field">
+        <span class="field_label">Название *</span>
+        <input type="text" name="title" id="title" maxlength="200" required
+               aria-describedby="title-error" autocomplete="off">
+        <span class="field_error" id="title-error" role="alert"></span>
+      </label>
+
+      <label class="field">
+        <span class="field_label">Описание</span>
+        <textarea name="description" id="description" rows="4" maxlength="2000"
+                  aria-describedby="description-error"></textarea>
+        <span class="field_error" id="description-error" role="alert"></span>
+      </label>
+
+      <div class="modal_row">
+        <label class="field">
+          <span class="field_label">Приоритет</span>
+          <select name="priority" id="priority">
+            <option value="low">Низкий</option>
+            <option value="medium" selected>Средний</option>
+            <option value="high">Высокий</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field_label">Статус</span>
+          <select name="status" id="status">
+            <option value="pending" selected>Ожидает</option>
+            <option value="in_progress">В работе</option>
+            <option value="done">Выполнено</option>
+          </select>
+        </label>
+      </div>
+
+      <p class="form-error" id="form-error" role="alert"></p>
+
+      <div class="modal_actions">
+        <button type="button" class="btn" id="cancel-btn" aria-label="Закрыть окно без сохранения">Отмена</button>
+        <button type="submit" class="btn btn--primary" id="save-btn" aria-label="Сохранить задачу">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="assertive" hidden></div>
+  <footer>
+    <p>&copy; 2026 Метиков Даниил</p>
+  </footer>
+</body>
+</html>
